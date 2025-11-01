@@ -1,0 +1,160 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package javaapplication1;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Scanner;
+/**
+ *
+ * @author compufast
+ */
+public class JavaApplication1 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println(" Starting Part One: Arrays");
+        
+        runExercise1(scanner);
+        runExercise2(scanner);
+        runExercise3(scanner);
+
+        System.out.println("\n Starting Part Two: ArrayList ");
+
+        runExercise4(scanner);
+        runExercise5(scanner);
+        runExercise6(scanner);
+
+        scanner.close();
+        System.out.println("\nAll exercises complete. Program finished.");
+    }
+
+    private static int[] getArrayFromUser(Scanner sc) {
+        System.out.print("How many numbers in your array? ");
+        int size = sc.nextInt();
+        int[] userArray = new int[size];
+        
+        System.out.println("Please enter " + size + " numbers:");
+        for (int i = 0; i < size; i++) {
+            userArray[i] = sc.nextInt();
+        }
+        return userArray;
+    }
+
+    private static ArrayList<Integer> getArrayListFromUser(Scanner sc) {
+        System.out.print("How many numbers in your list? ");
+        int size = sc.nextInt();
+        ArrayList<Integer> userList = new ArrayList<>();
+        
+        System.out.println("Please enter " + size + " numbers");
+        for (int i = 0; i < size; i++) {
+            userList.add(sc.nextInt());
+        }
+        return userList;
+    }
+
+    public static void runExercise1(Scanner sc) {
+        System.out.println("\n Exercise 1: Sum of Array");
+        int[] arr = getArrayFromUser(sc);
+        
+        int sum = 0;
+        for (int i = 0; i < arr.length; i++) {
+            sum = sum + arr[i]; 
+        }
+        
+        System.out.println("Input: " + Arrays.toString(arr));
+        System.out.println("Output (Sum): " + sum);
+    }
+
+    public static void runExercise2(Scanner sc) {
+        System.out.println("\n Exercise 2: Remove Duplicates (Sorted Array) ");
+        System.out.println("Note this assumes you are entering a sorted array.");
+        int[] arr = getArrayFromUser(sc);
+        
+        System.out.println("Input: " + Arrays.toString(arr));
+        System.out.print("Output Unique: [ ");
+
+        if (arr.length == 0) {
+            System.out.println("]");
+            return;
+        }
+        System.out.print(arr[0] + " ");
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] != arr[i - 1]) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+        System.out.println("]");
+    }
+
+    public static void runExercise3(Scanner sc) {
+        System.out.println("\n Exercise 3: Remove Specific Element ");
+        int[] arr = getArrayFromUser(sc);
+        System.out.print("Enter the number you want to remove ");
+        int key = sc.nextInt();
+        int newSize = 0;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != key) {
+                newSize++;
+            }
+        }
+        int[] newArray = new int[newSize];
+        int newIndex = 0;
+        
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != key) {
+                newArray[newIndex] = arr[i];
+                newIndex++;
+            }
+        }
+        
+        System.out.println("Input: " + Arrays.toString(arr) + ", key = " + key);
+        System.out.println("Output (Modified): " + Arrays.toString(newArray));
+    }
+
+    public static void runExercise4(Scanner sc) {
+        System.out.println("\n Exercise 4 Sum of ArrayList ");
+        ArrayList<Integer> list = getArrayListFromUser(sc);
+        
+        int sum = 0;
+        for (int i = 0; i < list.size(); i++) {
+            sum = sum + list.get(i);
+        }
+        
+        System.out.println("Input " + list.toString());
+        System.out.println("Output Sum " + sum);
+    }
+
+    public static void runExercise5(Scanner sc) {
+        System.out.println("\n Exercise 5: Remove Duplicates (Sorted ArrayList)");
+        System.out.println("Note this assumes you are entering a sorted list.");
+        ArrayList<Integer> list = getArrayListFromUser(sc);
+        System.out.println("Input: " + list.toString());
+        for (int i = list.size() - 1; i > 0; i--) {
+            if (list.get(i).equals(list.get(i - 1))) {
+                list.remove(i); 
+            }
+        }
+        
+        System.out.println("Output (Modified): " + list.toString());
+    }
+    public static void runExercise6(Scanner sc) {
+        System.out.println("\n Exercise 6: Remove Specific Element ");
+        ArrayList<Integer> list = getArrayListFromUser(sc);
+        System.out.print("Enter the number you want to remove ");
+        Integer key = sc.nextInt(); 
+        System.out.println("Input: " + list.toString() + ", key = " + key);
+        for (int i = list.size() - 1; i >= 0; i--) {
+            if (list.get(i).equals(key)) {
+                list.remove(i);
+            }
+        }
+        
+        System.out.println("Output (Modified): " + list.toString());
+    }
+}
